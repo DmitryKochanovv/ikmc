@@ -1,0 +1,47 @@
+﻿<Window x:Class="wpfapp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Автосалон" Height="550" Width="950">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Vertical" Margin="0,0,0,10">
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Загрузить автомобили" Click="LoadCars_Click" Margin="5"/>
+                <Button Content="Добавить авто" Click="AddCar_Click" Margin="5"/>
+                <Button Content="Удалить авто" Click="DeleteCar_Click" Margin="5"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Загрузить клиентов" Click="LoadClients_Click" Margin="5"/>
+                <Button Content="Добавить клиента" Click="AddClient_Click" Margin="5"/>
+                <Button Content="Удалить клиента" Click="DeleteClient_Click" Margin="5"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Загрузить продажи" Click="LoadSales_Click" Margin="5"/>
+                <Button Content="Добавить продажу" Click="AddSale_Click" Margin="5"/>
+                <Button Content="Удалить продажу" Click="DeleteSale_Click" Margin="5"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Загрузить подарки" Click="LoadGifts_Click" Margin="5"/>
+                <Button Content="Добавить подарок" Click="AddGift_Click" Margin="5"/>
+                <Button Content="Удалить подарок" Click="DeleteGift_Click" Margin="5"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <DataGrid x:Name="dgMain"
+                  Grid.Row="1"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="False"
+                  PreparingCellForEdit="dgMain_PreparingCellForEdit"
+                  RowEditEnding="dgMain_RowEditEnding"/>
+    </Grid>
+</Window>
